@@ -67,7 +67,7 @@ const PRESETS = {
   far: { skip: 25, wow: 30, noise: 30, muffle: 90, reverb: 100, speed: 94 },
   nightmare: { skip: 95, wow: 100, noise: 80, muffle: 70, reverb: 90, speed: 62 }
 };
-const prefs = { interval: 30, sound: false, voice: false, scan: true, fx: true, take: true, frame: true, single: false, bgPlay: false, hiss: false, master: 100, piece: 'shuffle', timbre: 'auto', vol: 70, preset: 'worn', e: Object.assign({}, PRESETS.worn) };
+const prefs = { interval: 30, sound: false, voice: false, scan: true, fx: true, take: true, frame: true, single: false, bgPlay: false, hiss: false, master: 100, distant: true, piece: 'shuffle', timbre: 'auto', vol: 70, preset: 'worn', e: Object.assign({}, PRESETS.worn) };
 try { const s = JSON.parse(localStorage.getItem('kb7-prefs2') || '{}'); Object.assign(prefs, s, { e: Object.assign({}, PRESETS.worn, s.e || {}) }); } catch (e) {}
 const save = () => {
   try { const o = Object.assign({}, prefs); if (o.piece === 'file') o.piece = 'shuffle'; localStorage.setItem('kb7-prefs2', JSON.stringify(o)); } catch (e) {}

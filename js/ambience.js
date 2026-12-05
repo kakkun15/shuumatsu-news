@@ -5,7 +5,7 @@
    間隔は「平均はあるが、次がいつかは読めない」ように、指数分布（ri ではなく gapMs）で決める。
    js/*.js はすべて同じ広さの名前を共有する（index.html の読み込み順に実行）。名前の重複に注意。 */
 const amb = { src: null, cut: null, lvl: null, timer: 0, wander: 0, gapUntil: 0 };
-const HISS_LVL = 0.05;                                   // 空電のふだんの大きさ（全体の音量の手前）
+const HISS_LVL = 0.085;                                  // 空電のふだんの大きさ（全体の音量の手前）
 
 /* 平均 avg ミリ秒、最短 min、最長 max の、読めない間隔 */
 const gapMs = (avg, min, max) => Math.min(max, min - Math.log(1 - Math.random()) * (avg - min));

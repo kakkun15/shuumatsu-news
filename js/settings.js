@@ -68,6 +68,9 @@ $('optMaster').value = prefs.master;
 $('optMaster').addEventListener('input', e => { prefs.master = +e.target.value; applyTone(); save(); });
 $('optHiss').checked = !!prefs.hiss;
 $('optHiss').addEventListener('change', e => { prefs.hiss = e.target.checked; save(); if (prefs.hiss) { if (ensureAudio()) hissStart(); } else hissStop(); });
+$('optDistant').checked = !!prefs.distant;
+$('optDistant').addEventListener('change', e => { prefs.distant = e.target.checked; save(); });
+$('distantBtn').addEventListener('click', () => distantTest());   // distantTest は後ろの js/distant.js にある
 $('sagBtn').addEventListener('click', () => { ensureAudio(); sag(false); });
 $('optVol').value = prefs.vol;
 $('optVol').addEventListener('input', e => { prefs.vol = +e.target.value; applyTone(); save(); });

@@ -136,8 +136,9 @@ img { max-width: 100%; }
     </label>
     <label class="row" for="optMaster"><span>全体の音量</span><input type="range" id="optMaster" min="0" max="100" step="1"></label>
     <label class="row" for="optSound"><span>警報音・呼び鈴</span><input type="checkbox" id="optSound"></label>
+    <label class="row" for="optDistant"><span>遠くの物音（まれに鳴る）</span><input type="checkbox" id="optDistant"></label>
     <label class="row" for="optHiss"><span>ノイズ（サーッという音）を流す</span><input type="checkbox" id="optHiss"></label>
-    <p class="note">「全体の音量」は、警報音・呼び鈴・音楽・外の音・ノイズ・読み上げのすべてに効きます（「蓄音機」の音量は音楽と外の音だけに効きます）。警報音は毎回少しずつ大きさが変わります。「ノイズ」は、電波の悪いラジオから流れるサーッという音です。入れるとずっと流れます。ときどき途切れたり、急に黙ったりします。</p>
+    <p class="note">「全体の音量」は、警報音・呼び鈴・音楽・外の音・ノイズ・読み上げのすべてに効きます（「蓄音機」の音量は音楽と外の音だけに効きます）。警報音は毎回少しずつ大きさが変わります。「ノイズ」は、電波の悪いラジオから流れるサーッという音です。入れるとずっと流れます。ときどき途切れたり、急に黙ったりします。「遠くの物音」は、飛行機・遠くの銃声・壁の向こうの人の気配などが、いつ鳴るかわからない間隔でまれに鳴ります（何か音を入れているときだけ）。</p>
     <label class="row" for="optVoice" id="voiceRow"><span>読み上げ</span><input type="checkbox" id="optVoice"></label>
     <label class="row" for="optBg"><span>隠れても音を流す</span><input type="checkbox" id="optBg"></label>
     <p class="note">ふだんは、このページが見えているあいだだけ音が鳴ります。ホーム画面に戻る・別のアプリやタブに切り替える・画面を消すと、すぐに止まり、戻ってくると自動で再開します（再開しないときは、画面のどこかに触れてください）。「隠れても音を流す」を入れると、別のタブを見ていても鳴り続けます（スマホでは、端末の決まりで止まることがあります）。</p>
@@ -193,6 +194,7 @@ img { max-width: 100%; }
       <button class="ghost" id="doorBtn" type="button">来訪者を呼ぶ</button>
       <button class="ghost" id="takeBtn" type="button">乗っ取りを起こす</button>
       <button class="ghost" id="sagBtn" type="button">停電を起こす</button>
+      <button class="ghost" id="distantBtn" type="button">遠くの物音を鳴らす</button>
       <button class="ghost" id="fsBtn" type="button">全画面</button>
       <button class="ghost" id="pipBtn" type="button">小窓</button>
     </div>
@@ -285,6 +287,7 @@ img { max-width: 100%; }
 <script src="js/pip.js"></script>
 <script src="js/radio.js"></script>
 <script src="js/ambience.js"></script>
+<script src="js/distant.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
