@@ -46,22 +46,52 @@ function setTitle(fresh1) {
   $('boardTitle').textContent = `管区掲示板 ／ 第${hole}壕 ／ ${draw1(C.TITLES)}`;
   if (fresh1) { postNo = 0; voiceIds = {}; IDS = IDS.map(id => Math.random() < 0.5 ? mkId() : id); chatter(); }
 }
+/* 目立つ書き込み（ときどき）：運営・自警団（偽物も同じ見た目）／必死な一言／荒らし／文字化け */
+const MOJI = '縺繧繝ｮｿ譁蟄怜包荳ｭ莉ゅ≠繰�'.split('');
+const CRY_AUTO = /助けて|開けて(ください|くれ)?|お願い(します|だ)?|返事して|来るな|やめてくれ|死にたくない/g;
+const ODD_RE = new RegExp(BD.ODD_WORDS.join('|'), 'g');
+const bspan = (cls, t) => { const s = document.createElement('span'); s.className = cls; s.textContent = t; return s; };
+function oddNodes(t) {                                   // 決まった言葉だけ色が変わり、どこかが文字化けする
+  const out = []; let last = 0, m, broke = false;
+  const plain = s => {
+    if (!broke && s.length > 3 && Math.random() < 0.5) { const i = ri(0, s.length - 3), n = ri(1, 2); out.push(s.slice(0, i), bspan('moji', Array.from({ length: n * 2 }, () => R(MOJI)).join('')), s.slice(i + n)); broke = true; }
+    else out.push(s);
+  };
+  ODD_RE.lastIndex = 0;
+  while ((m = ODD_RE.exec(t))) { plain(t.slice(last, m.index)); out.push(bspan('odd', m[0])); last = ODD_RE.lastIndex; }
+  plain(t.slice(last));
+  if (!broke) out.push(bspan('moji', Array.from({ length: 3 }, () => R(MOJI)).join('')));
+  return out;
+}
+function cryNodes(t) { return t.split(/〔(.+?)〕/).map((s, i) => i % 2 ? bspan('cry', s) : s); }
+function bodyNodes(p) {
+  if (p.kind === 'cry') return cryNodes(p.raw);
+  if (p.kind === 'odd') return oddNodes(p.text);
+  return [p.text];
+}
 function renderPost(p, fresh1) {
-  const el = document.createElement('div'); el.className = 'post' + (fresh1 && !reduced ? ' new' : '');
+  const el = document.createElement('div'); el.className = 'post' + (fresh1 && !reduced ? ' new' : '') + (p.kind ? ' ' + p.kind : '');
   const h = document.createElement('span'); h.className = 'ph';
-  h.textContent = `${p.no} 名無しの生存者 ${hhmm(p.at)} ID:${p.id}`;
+  h.append(`${p.no} `, p.who ? bspan('who', p.who) : '名無しの生存者', ` ${hhmm(p.at)} ID:${p.id}`);
   el.append(h);
   if (p.anchor) { const a = document.createElement('span'); a.className = 'anc'; a.textContent = `>>${p.anchor}`; el.append(a); }
-  el.append(p.text);
+  el.append(...bodyNodes(p));
   const box = $('posts'); box.append(el);
   while (box.children.length > 9) box.firstChild.remove();
 }
-function post(text, anchor, avoidId, fresh1 = true, id) {
+function post(text, anchor, avoidId, fresh1 = true, id, deco = {}) {
   if (!id) {                                            // 群衆。3割は一度きりで二度と現れないID
     id = Math.random() < 0.3 ? mkId() : R(IDS); while (id === avoidId) id = R(IDS);
     if (Math.random() < 0.5) text = R(C.TICS)(text);
   }
-  const p = { no: ++postNo, id, text, anchor: anchor ? anchor.no : 0, at: new Date() };
+  let { kind, who } = deco, raw;
+  if (!kind) {                                          // ふつうの書き込みにも、まれに色がつく
+    CRY_AUTO.lastIndex = 0;
+    if (CRY_AUTO.test(text) && Math.random() < 0.5) { kind = 'cry'; raw = text.replace(CRY_AUTO, '〔$&〕'); }
+    else if (Math.random() < 0.02) kind = 'odd';
+  }
+  if (kind === 'cry') { raw = raw || text; text = raw.replace(/[〔〕]/g, ''); }
+  const p = { no: ++postNo, id, text, raw, kind, who, anchor: anchor ? anchor.no : 0, at: new Date() };
   posts.push(p); if (posts.length > 30) posts.shift();
   renderPost(p, fresh1);
   return p;
@@ -74,15 +104,29 @@ function runArc() {                                     // 数レスだけ続く
     if (i === arc.length - 1) arcBusy = false;
   }); });
 }
+function loudPost(fresh1) {                             // 目立つ書き込みを1つ
+  const x = Math.random();
+  if (x < 0.35) {                                       // 運営・自警団。偽物は見た目が本物と同じで、返信で疑われるだけ
+    const y = Math.random(), O = BD.OFFICIAL;
+    if (y < 0.4) { const p = post(TX(draw1(O.admin)), null, null, fresh1, vid('admin'), { kind: 'admin', who: '管理人 ★' }); if (fresh1 && Math.random() < 0.4) soon(ri(6000, 12000), () => post(R(O.re), p, p.id)); }
+    else if (y < 0.8) { const p = post(TX(draw1(O.guard)), null, null, fresh1, vid('guard'), { kind: 'guard', who: '自警団' }); if (fresh1 && Math.random() < 0.4) soon(ri(6000, 12000), () => post(R(O.re), p, p.id)); }
+    else {
+      const who = R(O.fakeWho), p = post(R(O.fake), null, null, fresh1, mkId(), { kind: /自警団/.test(who) ? 'guard' : 'admin', who });
+      if (fresh1 && Math.random() < 0.6) soon(ri(5000, 10000), () => post(R(O.fakeRe), p, p.id));
+    }
+  } else if (x < 0.75) post(TX(draw1(BD.CRY)), null, null, fresh1, mkId(), { kind: 'cry' });
+  else post(TX(draw1(BD.SPAM)), null, null, fresh1, Math.random() < 0.5 ? vid('spam') : mkId(), { kind: 'spam' });
+}
 function chatter(fresh1 = true) {
   const recent = posts.slice(-5), x = Math.random(), b = band();
   if (fresh1 && !arcBusy && Math.random() < 0.035) return runArc();
+  if (Math.random() < 0.075) return loudPost(fresh1);
   if (recent.length > 1 && x < 0.2) { const t = R(recent); post(uniq(byHour(() => TX(R(BD.RE)))), t, t.id, fresh1); }
   else if (recent.length > 1 && x < 0.3) { const t = R(recent); post(uniq(byHour(() => Math.random() < 0.5 ? R(C.REPLIES)() : R(C.ACC)() + R(C.TAILS))), t, t.id, fresh1); }
   else if (x < 0.57) post(uniq(() => Math.random() < 0.55 ? TX(R(BD.BAND[b])) : R(GEN[b])()), null, null, fresh1);
   else if (x < 0.8) { const v = draw1(VBY[b]); post(TX(draw1(v.l)), null, null, fresh1, vid(v.k)); }
   else if (x < 0.89) post(uniq(() => R(BD.APT)), null, null, fresh1);
-  else if (x < 0.94) post(TX(draw1(BD.ADS)), null, null, fresh1, vid('ad'));
+  else if (x < 0.94) post(TX(draw1(BD.ADS)), null, null, fresh1, vid('ad'), Math.random() < 0.3 ? { kind: 'spam' } : {});
   else post(uniq(() => R(C.STARTERS)()), null, null, fresh1);
 }
 function loopChatter() { chatter(); setTimeout(loopChatter, ri(7000, 19000)); }

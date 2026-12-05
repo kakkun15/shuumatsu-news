@@ -261,6 +261,17 @@ button, select, input { font: inherit; color: inherit; }
 .post .ph { display: block; font-family: var(--f-data); font-size: .68rem; color: var(--dim); letter-spacing: .03em; }
 .post .anc { color: var(--teal); margin-right: .4em; }
 .post.new { animation: arrive 1.4s ease-out; }
+/* 目立つ書き込み（ときどき）。点滅はさせない */
+.post.admin .ph, .post.guard .ph, .post.spam .ph { font-weight: 400; letter-spacing: .03em; }
+.post .ph .who { font-weight: 700; }
+.post.admin { color: var(--amber); font-weight: 700; }
+.post.guard { color: var(--orange); font-weight: 700; }
+.post.admin .ph .who { color: var(--amber); }
+.post.guard .ph .who { color: var(--orange); }
+.post .cry { color: var(--flare); font-weight: 700; }
+.post.spam { color: #ff4fd8; font-weight: 700; letter-spacing: .05em; }
+.post .odd { color: #a98bff; }
+.post .moji { color: #7dff8a; font-family: var(--f-data); }
 @keyframes arrive { from { background: rgba(240, 180, 41, .16); } to { background: transparent; } }
 
 /* ---------- instruments ---------- */
