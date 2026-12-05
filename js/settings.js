@@ -141,6 +141,6 @@ function paneKey(e) {                                   // パソコン：← �
   if (e.key === 'ArrowRight') showPane(paneI + 1, 20000); else if (e.key === 'ArrowLeft') showPane(paneI - 1, 20000);
 }
 document.addEventListener('keydown', paneKey);
-PANES.forEach(p => p.addEventListener('click', e => { if (app.classList.contains('carousel') && !e.target.closest('button')) { showPane(paneI + 1, 20000); e.stopPropagation(); } }));
+PANES.forEach(p => p.addEventListener('click', e => { if (app.classList.contains('carousel') && !e.target.closest('button')) { showPane(paneI + 1, 20000); e.stopPropagation(); if (!pipWin) showCtl(); } }));   // 1枚ずつのときもタップで下のバーを出す
 setInterval(() => { if (app.classList.contains('carousel') && Date.now() > paneHold) showPane(paneI + 1); }, 11000);
 addEventListener('resize', layout);
