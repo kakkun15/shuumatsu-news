@@ -29,7 +29,7 @@ function hissBuf() {
 }
 
 function hissStart() {
-  if (!prefs.sound || !ac || !G || amb.src) return;   // ノイズは「警報音・呼び鈴」とセット
+  if (!prefs.hiss || !ac || !G || amb.src) return;
   const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), lp = ac.createBiquadFilter();
   s.buffer = hissBuf(); s.loop = true;
   bp.type = 'highpass'; bp.frequency.value = 160;
@@ -117,3 +117,5 @@ function powerSound(downMs) {
   } catch (e) {}
 }
 
+/* 保存してあった「空電を流す」は、ブラウザの決まりで最初に触れたときから鳴らす */
+document.addEventListener('pointerdown', () => { if (prefs.hiss && ensureAudio()) hissStart(); }, { once: true, capture: true });

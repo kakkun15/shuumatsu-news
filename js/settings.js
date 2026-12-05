@@ -14,7 +14,7 @@ sel.addEventListener('change', () => { prefs.interval = +sel.value; nextAt = Dat
 
 $('optSound').checked = false; prefs.sound = false;   /* 音は操作してからでないと鳴らせない */
 $('optSound').addEventListener('change', e => {
-  prefs.sound = e.target.checked; if (prefs.sound && ensureAudio()) { chime(1); hissStart(); } else hissStop();   // ノイズは警報音とセット
+  prefs.sound = e.target.checked; if (prefs.sound && ensureAudio()) chime(1);
   $('ctlSound').textContent = prefs.sound ? '警報音：オン' : '警報音：オフ'; $('ctlSound').classList.toggle('on', prefs.sound);
 });
 if (!('speechSynthesis' in window)) $('voiceRow').hidden = true;
@@ -66,6 +66,9 @@ $('preset').addEventListener('change', e => {
 for (const id in SL) $(id).addEventListener('input', e => { prefs.e[SL[id]] = +e.target.value; prefs.preset = 'custom'; $('preset').value = 'custom'; applyTone(); save(); });
 $('optMaster').value = prefs.master;
 $('optMaster').addEventListener('input', e => { prefs.master = +e.target.value; applyTone(); save(); });
+const hissLabel = () => { $('ctlHiss').textContent = prefs.hiss ? 'ノイズ：オン' : 'ノイズ：オフ'; $('ctlHiss').classList.toggle('on', !!prefs.hiss); };
+$('optHiss').checked = !!prefs.hiss; hissLabel();
+$('optHiss').addEventListener('change', e => { prefs.hiss = e.target.checked; save(); hissLabel(); if (prefs.hiss) { if (ensureAudio()) hissStart(); } else hissStop(); });
 $('optDistant').checked = !!prefs.distant;
 $('optDistant').addEventListener('change', e => { prefs.distant = e.target.checked; save(); });
 $('distantBtn').addEventListener('click', () => distantTest());   // distantTest は後ろの js/distant.js にある
@@ -115,6 +118,7 @@ ctl.addEventListener('click', () => showCtl());
 $('optBg').checked = !!prefs.bgPlay;
 $('optBg').addEventListener('change', e => { prefs.bgPlay = e.target.checked; save(); if (unseen()) hush(); else wake(); });
 $('ctlSound').addEventListener('click', () => { const c = $('optSound'); c.checked = !c.checked; c.dispatchEvent(new Event('change')); });
+$('ctlHiss').addEventListener('click', () => { const c = $('optHiss'); c.checked = !c.checked; c.dispatchEvent(new Event('change')); });
 $('ctlSet').addEventListener('click', () => { ctl.hidden = true; toggle(true); });
 
 /* ---- スマホ：下半分は1枚ずつ。自動で切り替わり、タップで次へ ---- */
