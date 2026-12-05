@@ -25,6 +25,13 @@ function makeLure() {
     body: `${hhmm(t)}に流れた案内は、登録のない送信所からのものです。${l.where}に向かった${n}名と連絡が取れていません。現地に残っていたのは、${tr}だけでした。同じ声の放送には従わないでください。` }) });
   return { sev: 4, cat: 'ご案内', where: l.where, head: l.head, body: l.body, lure: true, org: '不明（認証符号なし）' };
 }
+/* 必死な善意の割り込み：本当に助けたいだけの個人の無線。見た目は、ほかの不明な放送と見分けがつかないようにする。
+   正体（本当に善意だったこと）は、続報でまれに分かるだけ */
+function makeKindCall() {
+  const k = draw1(C.KIND_CALLS)();
+  if (k.after && Math.random() < 0.45) pending.push({ wait: ri(3, 6), make: () => ({ sev: 2, cat: '続報', where: '不特定', head: '昨夜の個人無線について', body: k.after }) });
+  return { sev: 3, cat: '割り込み', where: '不特定', head: k.head, body: k.body, recv: true, org: '不明（個人の無線機・登録なし）' };
+}
 function startChain() {
   const steps = draw1(C.CHAINS)(); let acc = 0;
   steps.slice(1).forEach(st => { acc += ri(st.wait[0], st.wait[1]); pending.push({ wait: acc, make: st.make, chain: true }); });
@@ -36,7 +43,7 @@ function draw() {
   if (i >= 0) return pending.splice(i, 1)[0].make();
   sinceLure++; sinceChain++;
   const busy = pending.some(p => p.chain);
-  if ((sinceLure > 22 && Math.random() < 0.08 || first && sinceLure > 7) && !pending.some(p => !p.chain)) { sinceLure = 0; first = false; return makeLure(); }   // 開いてしばらくしたら、まず1本
+  if ((sinceLure > 22 && Math.random() < 0.08 || first && sinceLure > 7) && !pending.some(p => !p.chain)) { sinceLure = 0; const f0 = first; first = false; return !f0 && Math.random() < 0.4 ? makeKindCall() : makeLure(); }   // 開いてしばらくしたら、まず1本
   if (sinceChain > 26 && !busy && Math.random() < 0.08) { sinceChain = 0; return startChain(); }
   return fresh('head', () => Math.random() < 0.07 ? draw1(C.SPECIALS)() : genCat(), b => b.head, true);
 }
@@ -59,7 +66,7 @@ function issue(instant) {
   $('sev').textContent = SEV[b.sev];
   $('cat').textContent = b.cat;
   $('num').textContent = `第${String(b.no).padStart(4, '0')}報`;
-  $('issued').textContent = `${hhmm(b.at)} ${b.lure ? '受信' : '発表'}`;
+  $('issued').textContent = `${hhmm(b.at)} ${b.lure || b.recv ? '受信' : '発表'}`;
   $('head').textContent = b.head;
   typeOut($('body'), b.body, instant);
   $('origin').textContent = `発信：${b.org}　／　対象：${b.where}`;

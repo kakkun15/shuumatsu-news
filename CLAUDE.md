@@ -36,7 +36,7 @@
 | `js/meters.js` | 計器（線量・気温）・画面下の通達（`fillTicker`） |
 | `js/door.js` | 玄関インターホン（`doorRing` `drawVisitor` `drawThing`） |
 | `js/outside.js` | 壁外監視カメラ（`outTrigger` `drawOut`） |
-| `js/takeover.js` | 画面の乗っ取り（`takeover` `SCENES`） |
+| `js/takeover.js` | 画面の乗っ取り（`takeover` `SCENES`）。よその家のカメラ（`houseFrame`）・配給所のカメラ（`breadFrame`）もここ |
 | `js/sound.js` | 音の配線・効果音・警報・呼び鈴・読み上げ（`ensureAudio` `sfx` `siren`） |
 | `js/gramophone.js` | 館内蓄音機（`TIMBRES` `renderPiece` `startRec`）・画面の消灯防止 |
 | `js/settings.js` | 設定シート・操作バー・全画面・パネル切り替え（`layout` `showPane`） |
@@ -46,7 +46,7 @@
 | `js/distant.js` | 遠くの物音（まれに鳴る）：飛行機・遠くの銃声・壁越しの咳／くしゃみ／えずき／もみ合い・ドア越しの息。すべて合成。音程のある声は合成しない（ゾンビっぽくなる）。息と喉のノイズ（`throatRattle`）で作ってこもらせる（`distantPlay` `distantLoop`） |
 | `js/main.js` | 起動とタイマー開始・動作確認用の `window.__kb7` |
 | `data/news/<分類>.js` | 速報の部品。1分類1ファイル（boom 爆発, rad 放射線, weather 気象, water 給水, food 配給, power 電力, comm 通信, odd 異常, order 治安, move 交通, health 衛生, gov 行政, econ 経済, outside 壁外, missing 行方不明, station 局から） |
-| `data/content.js` | その他の文面：一点もの・親切そうな放送・続きもの・通達・来訪者・掲示板の共通部分・乗っ取り・壁外カメラ・人以外の来訪 |
+| `data/content.js` | その他の文面：一点もの・親切そうな放送・必死な善意（来訪者に足す分と `KIND_CALLS`。正体は画面で明かさない）・続きもの・通達・来訪者・掲示板の共通部分・乗っ取り・壁外カメラ・人以外の来訪 |
 | `data/board.js` | 掲示板の文面（時間帯ごと・書き癖・広告・集合住宅の苦情・黒板） |
 | `data/music.js` | 曲の音符データ（読まない） |
 
