@@ -14,7 +14,7 @@ sel.addEventListener('change', () => { prefs.interval = +sel.value; nextAt = Dat
 
 $('optSound').checked = false; prefs.sound = false;   /* 音は操作してからでないと鳴らせない */
 $('optSound').addEventListener('change', e => {
-  prefs.sound = e.target.checked; if (prefs.sound && ensureAudio()) chime(1);
+  prefs.sound = e.target.checked; if (prefs.sound && ensureAudio()) { chime(1); hissStart(); } else hissStop();   // ノイズは警報音とセット
   $('ctlSound').textContent = prefs.sound ? '警報音：オン' : '警報音：オフ'; $('ctlSound').classList.toggle('on', prefs.sound);
 });
 if (!('speechSynthesis' in window)) $('voiceRow').hidden = true;
@@ -66,8 +66,6 @@ $('preset').addEventListener('change', e => {
 for (const id in SL) $(id).addEventListener('input', e => { prefs.e[SL[id]] = +e.target.value; prefs.preset = 'custom'; $('preset').value = 'custom'; applyTone(); save(); });
 $('optMaster').value = prefs.master;
 $('optMaster').addEventListener('input', e => { prefs.master = +e.target.value; applyTone(); save(); });
-$('optHiss').checked = !!prefs.hiss;
-$('optHiss').addEventListener('change', e => { prefs.hiss = e.target.checked; save(); if (prefs.hiss) { if (ensureAudio()) hissStart(); } else hissStop(); });
 $('optDistant').checked = !!prefs.distant;
 $('optDistant').addEventListener('change', e => { prefs.distant = e.target.checked; save(); });
 $('distantBtn').addEventListener('click', () => distantTest());   // distantTest は後ろの js/distant.js にある
