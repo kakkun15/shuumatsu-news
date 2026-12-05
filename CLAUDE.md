@@ -43,7 +43,7 @@
 | `js/pip.js` | 小窓（最前面の小さな窓。`openPip` `closedPip`）。開くと `#app` などを小窓の文書へ移す。`$()` は両方から探す |
 | `js/radio.js` | 外の音（ほかのタブの音をタブ共有で拾い、蓄音機の加工に通す。`startRadio` `stopRadio` `radioGlitch`）。録音・送信はしない |
 | `js/ambience.js` | 音の土台：空電（`hissStart` `hissDrop`）・警報の前の無音（`alarmGap`）・停電の音（`powerSound`）。間隔は `gapMs` で読めなくする |
-| `js/distant.js` | 遠くの物音（まれに鳴る）：飛行機・遠くの銃声・壁越しの咳／うめき／もみ合い・ドア越しの息。すべて合成。人の声は必ずこもらせる（`distantPlay` `distantLoop` `humanVoice`） |
+| `js/distant.js` | 遠くの物音（まれに鳴る）：飛行機・遠くの銃声・壁越しの咳／くしゃみ／えずき／もみ合い・ドア越しの息。すべて合成。音程のある声は合成しない（ゾンビっぽくなる）。息と喉のノイズ（`throatRattle`）で作ってこもらせる（`distantPlay` `distantLoop`） |
 | `js/main.js` | 起動とタイマー開始・動作確認用の `window.__kb7` |
 | `data/news/<分類>.js` | 速報の部品。1分類1ファイル（boom 爆発, rad 放射線, weather 気象, water 給水, food 配給, power 電力, comm 通信, odd 異常, order 治安, move 交通, health 衛生, gov 行政, econ 経済, outside 壁外, missing 行方不明, station 局から） |
 | `data/content.js` | その他の文面：一点もの・親切そうな放送・続きもの・通達・来訪者・掲示板の共通部分・乗っ取り・壁外カメラ・人以外の来訪 |
