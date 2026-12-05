@@ -554,3 +554,6 @@ html.big .app.carousel .fiction { display: block; }
 .top #muteBtn { display: none; }
 html.inpip .top #muteBtn, .top #muteBtn.on { display: inline-block; min-height: 32px; padding: 0 12px; margin-left: auto; }
 html.inpip .top #muteBtn.on { color: var(--ink); background: var(--amber); border-color: var(--amber); }
+
+/* --- 停電（主電源が数秒止まる）：瞬断よりさらに暗く --- */
+.app.sag.dark { filter: brightness(.05); }

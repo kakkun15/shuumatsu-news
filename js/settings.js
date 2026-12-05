@@ -64,6 +64,11 @@ $('preset').addEventListener('change', e => {
   save();
 });
 for (const id in SL) $(id).addEventListener('input', e => { prefs.e[SL[id]] = +e.target.value; prefs.preset = 'custom'; $('preset').value = 'custom'; applyTone(); save(); });
+$('optMaster').value = prefs.master;
+$('optMaster').addEventListener('input', e => { prefs.master = +e.target.value; applyTone(); save(); });
+$('optHiss').checked = !!prefs.hiss;
+$('optHiss').addEventListener('change', e => { prefs.hiss = e.target.checked; save(); if (prefs.hiss) { if (ensureAudio()) hissStart(); } else hissStop(); });
+$('sagBtn').addEventListener('click', () => { ensureAudio(); sag(false); });
 $('optVol').value = prefs.vol;
 $('optVol').addEventListener('input', e => { prefs.vol = +e.target.value; applyTone(); save(); });
 

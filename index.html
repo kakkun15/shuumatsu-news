@@ -134,8 +134,10 @@ img { max-width: 100%; }
         <option value="600">10分</option>
       </select>
     </label>
+    <label class="row" for="optMaster"><span>全体の音量</span><input type="range" id="optMaster" min="0" max="100" step="1"></label>
     <label class="row" for="optSound"><span>警報音・呼び鈴</span><input type="checkbox" id="optSound"></label>
-    <p class="note">警報音と呼び鈴の大きさは、このページでは変えられません（「蓄音機」の音量は音楽だけに効きます）。大きさは端末の音量で合わせてください。</p>
+    <label class="row" for="optHiss"><span>空電（ノイズ）を流す</span><input type="checkbox" id="optHiss"></label>
+    <p class="note">「全体の音量」は、警報音・呼び鈴・音楽・外の音・空電・読み上げのすべてに効きます（「蓄音機」の音量は音楽と外の音だけに効きます）。警報音は毎回少しずつ大きさが変わります。「空電」は、受信機からずっと流れるこもったノイズです。ときどき途切れたり、急に黙ったりします。</p>
     <label class="row" for="optVoice" id="voiceRow"><span>読み上げ</span><input type="checkbox" id="optVoice"></label>
     <label class="row" for="optBg"><span>隠れても音を流す</span><input type="checkbox" id="optBg"></label>
     <p class="note">ふだんは、このページが見えているあいだだけ音が鳴ります。ホーム画面に戻る・別のアプリやタブに切り替える・画面を消すと、すぐに止まり、戻ってくると自動で再開します（再開しないときは、画面のどこかに触れてください）。「隠れても音を流す」を入れると、別のタブを見ていても鳴り続けます（スマホでは、端末の決まりで止まることがあります）。</p>
@@ -190,6 +192,7 @@ img { max-width: 100%; }
       <button class="solid" id="nowBtn" type="button">今すぐ次の速報</button>
       <button class="ghost" id="doorBtn" type="button">来訪者を呼ぶ</button>
       <button class="ghost" id="takeBtn" type="button">乗っ取りを起こす</button>
+      <button class="ghost" id="sagBtn" type="button">停電を起こす</button>
       <button class="ghost" id="fsBtn" type="button">全画面</button>
       <button class="ghost" id="pipBtn" type="button">小窓</button>
     </div>
@@ -225,7 +228,7 @@ img { max-width: 100%; }
     <h2 id="introTitle">放送を受信する前に</h2>
     <ul>
       <li>ここに出てくる地名・組織・出来事は、すべて架空です。</li>
-      <li><b>警報音と呼び鈴の大きさは、このページでは変えられません。</b>大きめの音で鳴るので、鳴らす前に端末の音量を下げておいてください。音は最初は切れていて、下のバーの「警報音」で入ります。</li>
+      <li><b>警報音と呼び鈴は大きめの音で鳴ります。</b>「設定」→「放送・音」の「全体の音量」で下げられます。音は最初は切れていて、下のバーの「警報音」で入ります。</li>
       <li>急な明滅と画面の揺れがあります。苦手な方は「設定」→「画面・試す」で切れます。</li>
       <li>画面をタップすると、下に操作バーが出ます。</li>
     </ul>
@@ -281,6 +284,7 @@ img { max-width: 100%; }
 <script src="js/settings.js"></script>
 <script src="js/pip.js"></script>
 <script src="js/radio.js"></script>
+<script src="js/ambience.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

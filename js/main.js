@@ -20,7 +20,7 @@ door.timer = setTimeout(doorRing, ri(18000, 30000));
 out.timer = setTimeout(outAuto, ri(9000, 16000));
 setTimeout(sag, ri(40000, 90000));
 setTimeout(takeAuto, ri(150000, 300000));
-/* 初回だけ：架空であること、警報音の大きさは変えられないこと、明滅のこと を先に伝える */
+/* 初回だけ：架空であること、警報音が大きいこと（全体の音量で下げられる）、明滅のこと を先に伝える */
 let seenIntro = false; try { seenIntro = localStorage.getItem('kb7-intro') === '1'; } catch (e) {}
 if (seenIntro) showCtl(9000);
 else {
@@ -32,7 +32,7 @@ else {
 }
 /* 動作確認用の入口（画面からは使わない） */
 window.__kb7 = { takeover, scenes: SCENE_IDS, outTrigger, doorRing, pieces: PIECES.map(p => p.id), outIds: OUT_IDS, things: C.THINGS.length, chatter,
-  chalk(i) { chalkPage = i; renderChalk(); }, pane(i) { showPane(i, 600000); }, band, stats, shortage, hush, wake, get acState() { return ac ? ac.state : 'none'; }, get acTime() { return ac ? ac.currentTime : -1; },
+  chalk(i) { chalkPage = i; renderChalk(); }, pane(i) { showPane(i, 600000); }, band, stats, shortage, hush, wake, sag, alarmGap, get hissOn() { return !!amb.src; }, get master() { return G ? G.out.gain.value : null; }, get acState() { return ac ? ac.state : 'none'; }, get acTime() { return ac ? ac.currentTime : -1; },
   showThing(i) { clearTimeout(door.timer); door.v = C.THINGS[i](); door.t0 = Date.now() - 9000; door.seed = Math.random(); doorEl.dataset.state = 'red'; $('doorSeen').textContent = door.v.seen; $('doorWho').textContent = door.v.who; },
   async synth(id, tk) {
     ensureAudio(); const t0 = performance.now(), b = await renderPiece(PIECES.find(p => p.id === id), tk), d = b.getChannelData(0);

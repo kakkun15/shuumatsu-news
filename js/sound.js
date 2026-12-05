@@ -38,7 +38,8 @@ function ensureAudio() {
     const g = {};
     g.master = ac.createGain();
     g.comp = ac.createDynamicsCompressor(); g.comp.threshold.value = -12; g.comp.ratio.value = 12; g.comp.attack.value = 0.003; g.comp.release.value = 0.25;
-    g.master.connect(g.comp); g.comp.connect(ac.destination);
+    g.out = ac.createGain();                            // すべての音の出口。「全体の音量」はここで変える
+    g.master.connect(g.comp); g.comp.connect(g.out); g.out.connect(ac.destination);
     g.conv = ac.createConvolver();
     g.conv.buffer = noiseBuf(ac, 3.4, (i, n) => (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6));
     g.wet = ac.createGain(); g.wet.gain.value = 0.42; g.conv.connect(g.wet); g.wet.connect(g.master);
@@ -83,6 +84,7 @@ function applyTone() {                                  // つまみの値を音
   G.hp.frequency.setTargetAtTime(110 + 260 * m, t, 0.2);
   G.send.gain.setTargetAtTime(1.6 * E.reverb / 100, t, 0.2);
   G.vol.gain.setTargetAtTime(prefs.vol / 100 * 0.9, t, 0.05);
+  G.out.gain.setTargetAtTime(Math.pow(prefs.master / 100, 2), t, 0.05);   // 全体の音量（耳の感じ方に合わせて2乗）
   G.crackle.gain.cancelScheduledValues(t);
   const playing = rec.playing || (typeof radio !== 'undefined' && radio.on);   // 外の音（js/radio.js）を流している間も
   G.crackle.gain.setTargetAtTime(playing ? 0.015 + 0.55 * E.noise / 100 : 0, t + (playing ? 0 : 1.0), 0.1);
@@ -149,7 +151,9 @@ function duckMusic(hold) { if (ac && G) { try { duck(ac.currentTime, hold); } ca
 function chime(sev) {
   if (!prefs.sound || !ac || take.busy || unseen()) return;
   try {
-    const t0 = ac.currentTime + 0.05;
+    const len = { 4: 4.5, 3: 6.5, 2: 4.5 }[sev] || 3.5;
+    const t0 = ac.currentTime + 0.05 + alarmGap(len);   // 空電がふっと消えてから鳴ることがある（js/ambience.js）
+    G.alertOut.gain.setValueAtTime(0.8 * (0.7 + Math.random() * 0.45), t0);   // 警報の大きさは毎回少し違う
     if (sev === 4) { duck(t0, 4.5); staticBurst(t0, 0.4, 0.2); bells(t0 + 0.5); return; }
     if (sev === 3) {
       duck(t0, 6.5); boom(t0); staticBurst(t0, 0.22, 0.6);
@@ -211,7 +215,7 @@ function speak(text) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ja-JP'; u.rate = 0.92; u.pitch = 0.7;
+    u.lang = 'ja-JP'; u.rate = 0.92; u.pitch = 0.7; u.volume = prefs.master / 100;
     speechSynthesis.speak(u);
   } catch (e) {}
 }

@@ -121,15 +121,20 @@ function screenFx(b) {
     setTimeout(() => { shake(1, 500); borderFlash(); }, 220);
   }
 }
-function sag() {                // 主電源の瞬断：画面が落ち、蓄音機の回転も沈む
-  if (fxOn() && !take.busy) {
-    app.classList.add('sag'); note('主電源 瞬断', 3000);
-    rec.forceDroop = true; power = Math.max(12, power - ri(8, 20)); bump('sag', 1);
+function sag(again = true) {    // 主電源の瞬断：画面が落ち、蓄音機の回転も沈む。まれに数秒止まる（停電）
+  if (!take.busy) {
+    const long = Math.random() < 0.18, down = long ? ri(2600, 7000) : ri(500, 2600);
+    note(long ? '主電源 停止　予備電源に切り替えています' : '主電源 瞬断', long ? down + 1500 : 3000);
+    rec.forceDroop = true; power = Math.max(12, power - ri(long ? 15 : 8, long ? 30 : 20)); bump('sag', 1);
     if (Math.random() < 0.3) react('sag', null, 2500);
-    setTimeout(() => {
-      app.classList.remove('sag');
-      if (Math.random() < 0.4) setTimeout(() => { app.classList.add('sag'); setTimeout(() => app.classList.remove('sag'), 200); }, 400);
-    }, ri(500, 2600));
+    powerSound(down);                                    // 音は「画面の揺れ・明滅」を切っていても鳴る（js/ambience.js）
+    if (fxOn()) {
+      app.classList.add('sag'); if (long) app.classList.add('dark');
+      setTimeout(() => {
+        app.classList.remove('sag', 'dark');
+        if (Math.random() < 0.4) setTimeout(() => { app.classList.add('sag'); setTimeout(() => app.classList.remove('sag'), 200); }, 400);
+      }, down);
+    }
   }
-  setTimeout(sag, ri(70000, 200000));
+  if (again) setTimeout(sag, ri(70000, 200000));
 }
